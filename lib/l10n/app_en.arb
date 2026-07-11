@@ -1,0 +1,345 @@
+{
+  "@@locale": "en",
+  "appTitle": "LaunchKit",
+
+  "commonBack": "Back",
+  "commonCancel": "Cancel",
+  "commonClose": "Close",
+  "commonConfirm": "Confirm",
+  "commonContinue": "Continue",
+  "commonDone": "Done",
+  "commonNext": "Next",
+  "commonOk": "OK",
+  "commonOpen": "Open",
+  "commonReset": "Reset",
+  "commonRetry": "Retry",
+  "commonSkip": "Skip",
+  "commonLoading": "Loading…",
+  "commonEnabled": "Enabled",
+  "commonDisabled": "Disabled",
+  "commonAvailable": "Available",
+  "commonUnavailable": "Unavailable",
+  "commonReady": "Ready",
+  "commonNotReady": "Not ready",
+  "commonSuccess": "Success",
+  "commonFailed": "Failed",
+  "commonUnknown": "Unknown",
+  "commonYes": "Yes",
+  "commonNo": "No",
+  "commonSystemDefault": "System default",
+  "commonEnglish": "English",
+  "commonKorean": "Korean",
+  "commonErrorTitle": "Something went wrong",
+  "commonUnexpectedError": "An unexpected error occurred. Please try again.",
+  "commonEmptyTitle": "Nothing here yet",
+  "commonLoadingContent": "Loading content",
+
+  "semanticBackButton": "Go back",
+  "semanticCloseButton": "Close",
+  "semanticOpenSettingsButton": "Open settings",
+  "semanticLoadingIndicator": "Loading",
+  "semanticErrorMessage": "Error",
+  "semanticPremiumActive": "Premium is active",
+  "semanticPageIndicator": "Page {current} of {total}",
+  "@semanticPageIndicator": {
+    "description": "Screen-reader label for paged content.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "The one-based current page number."
+      },
+      "total": {
+        "type": "int",
+        "description": "The total number of pages."
+      }
+    }
+  },
+  "semanticButtonLoading": "{action} in progress",
+  "@semanticButtonLoading": {
+    "description": "Screen-reader label while an action button is busy.",
+    "placeholders": {
+      "action": {
+        "type": "String",
+        "description": "The localized action name."
+      }
+    }
+  },
+
+  "themeModeTitle": "Theme",
+  "themeModeSystem": "Use system theme",
+  "themeModeLight": "Light",
+  "themeModeDark": "Dark",
+  "localeTitle": "Language",
+  "localeSystem": "Use system language",
+  "localeEnglish": "English",
+  "localeKorean": "한국어",
+  "themeUpdatedSnackbar": "Theme updated",
+  "localeUpdatedSnackbar": "Language updated",
+  "preferenceSaveFailedSnackbar": "The setting changed for this session, but could not be saved.",
+
+  "onboardingTitle": "Welcome to LaunchKit",
+  "onboardingPageOneTitle": "Start with the useful part",
+  "onboardingPageOneBody": "A focused starter keeps setup out of the way so you can build the feature people need.",
+  "onboardingPageTwoTitle": "Production seams included",
+  "onboardingPageTwoBody": "Analytics, purchases, ads, and crash reporting stay replaceable and safe to develop without accounts.",
+  "onboardingPageThreeTitle": "Make it yours",
+  "onboardingPageThreeBody": "Choose a theme and language now. You can change both later in Settings.",
+  "onboardingBack": "Back",
+  "onboardingNext": "Next",
+  "onboardingSkip": "Skip setup",
+  "onboardingFinish": "Get started",
+  "onboardingCompletedSnackbar": "Setup complete",
+  "onboardingProgressLabel": "Onboarding, page {current} of {total}",
+  "@onboardingProgressLabel": {
+    "description": "Screen-reader label for onboarding progress.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "The one-based current onboarding page."
+      },
+      "total": {
+        "type": "int",
+        "description": "The number of onboarding pages."
+      }
+    }
+  },
+
+  "premiumTitle": "Premium",
+  "premiumHeadline": "Keep the workbench quiet",
+  "premiumDescription": "Unlock the ad-free version with one purchase.",
+  "premiumFeatureAdFree": "Remove all ads",
+  "premiumFeatureSupport": "Support continued development",
+  "premiumOneTimePurchase": "One-time purchase",
+  "premiumPrice": "{price} one-time",
+  "@premiumPrice": {
+    "description": "Localized store price followed by the purchase cadence.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "description": "The already localized price returned by the app store."
+      }
+    }
+  },
+  "premiumBuy": "Buy premium",
+  "premiumBuyForPrice": "Buy for {price}",
+  "@premiumBuyForPrice": {
+    "description": "Purchase button containing the localized store price.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "description": "The already localized price returned by the app store."
+      }
+    }
+  },
+  "premiumRestore": "Restore purchases",
+  "premiumLoading": "Loading purchase options",
+  "premiumStoreUnavailableTitle": "Purchases are unavailable",
+  "premiumStoreUnavailableBody": "The store cannot be reached right now. Try again later.",
+  "premiumProductUnavailableTitle": "Premium is not configured",
+  "premiumProductUnavailableBody": "This build does not have a purchasable premium product.",
+  "premiumActiveTitle": "Premium is active",
+  "premiumActiveBody": "Thank you for supporting the app. Ads are disabled.",
+  "premiumPendingTitle": "Purchase pending",
+  "premiumPendingBody": "The store is still processing this purchase.",
+  "premiumPurchaseCancelled": "Purchase cancelled",
+  "premiumPurchaseFailed": "The purchase could not be completed.",
+  "premiumPurchaseSucceeded": "Premium unlocked",
+  "premiumRestoreSucceeded": "Purchases restored",
+  "premiumRestoreCompleted": "Restore request completed. Eligible purchases update automatically.",
+  "premiumStatusFree": "Free",
+  "premiumStatusActive": "Premium",
+  "premiumStatusPending": "Pending",
+
+  "adBannerSemanticLabel": "Advertisement",
+  "adBannerLoading": "Loading advertisement",
+  "adBannerUnavailable": "Advertisement unavailable",
+  "adInterstitialNotReady": "The interstitial ad is not ready.",
+  "adRewardedNotReady": "The rewarded ad is not ready.",
+  "adShowSucceeded": "Ad shown",
+  "adShowFailed": "The ad could not be shown.",
+  "adDisabled": "Ads are disabled.",
+  "adRemovedForPremium": "Ads removed with Premium",
+
+  "settingsTitle": "Settings",
+  "settingsAppearanceSection": "Appearance",
+  "settingsThemeTitle": "Theme",
+  "settingsLanguageTitle": "Language",
+  "settingsPremiumSection": "Premium",
+  "settingsPremiumTitle": "Premium status",
+  "settingsPremiumFreeBody": "Upgrade once to remove ads.",
+  "settingsPremiumActiveBody": "Premium is active and ads are off.",
+  "settingsViewPremium": "View premium",
+  "settingsRestorePurchases": "Restore purchases",
+  "settingsLegalSection": "Legal",
+  "settingsPrivacyPolicy": "Privacy policy",
+  "settingsTermsOfService": "Terms of service",
+  "settingsLicenses": "Open-source licenses",
+  "settingsSupportSection": "Support",
+  "settingsContactSupport": "Contact support",
+  "settingsRateApp": "Rate this app",
+  "settingsAboutSection": "About",
+  "settingsVersionAndBuild": "Version {version} ({buildNumber})",
+  "@settingsVersionAndBuild": {
+    "description": "Application version and build number.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "The public semantic version."
+      },
+      "buildNumber": {
+        "type": "String",
+        "description": "The platform build number."
+      }
+    }
+  },
+  "settingsDevelopmentSection": "Development",
+  "settingsDebugMenu": "Debug menu",
+  "settingsLinkUnavailable": "This destination is not configured.",
+  "settingsLinkOpenFailed": "Could not open the destination.",
+  "settingsContactUnavailable": "A support email is not configured.",
+  "settingsStoreTargetUnavailable": "A store page is not configured for this platform.",
+
+  "privacyPolicyTitle": "Privacy policy",
+  "privacyPolicyBody": "Review how this app handles data in the published privacy policy.",
+  "privacyPolicyOpen": "Open privacy policy",
+  "termsOfServiceTitle": "Terms of service",
+  "termsOfServiceBody": "Review the terms that apply when using this app.",
+  "termsOfServiceOpen": "Open terms of service",
+  "licensesTitle": "Open-source licenses",
+  "licensesApplicationVersion": "Version {version} ({buildNumber})",
+  "@licensesApplicationVersion": {
+    "description": "Version shown by Flutter's license page.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "The public semantic version."
+      },
+      "buildNumber": {
+        "type": "String",
+        "description": "The platform build number."
+      }
+    }
+  },
+
+  "homeTitle": "Workbench",
+  "homeWelcomeTitle": "Ready to build",
+  "homeWelcomeBody": "This removable example shows the starter's state, persistence, analytics, premium, and ad seams.",
+  "homeTrackerTitle": "Completion tracker",
+  "homeTrackerBody": "Complete the example action to exercise the production-ready flow.",
+  "homeCompletionCount": "{count, plural, =0{No actions completed} =1{1 action completed} other{{count} actions completed}}",
+  "@homeCompletionCount": {
+    "description": "Number of completed example actions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "The non-negative completion count."
+      }
+    }
+  },
+  "homeCompleteAction": "Complete action",
+  "homeCompletingAction": "Completing action",
+  "homeCompletionSemanticLabel": "Complete example action. Current count: {count}",
+  "@homeCompletionSemanticLabel": {
+    "description": "Screen-reader label for the example completion button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "The current completion count."
+      }
+    }
+  },
+  "homePremiumBadge": "Premium active",
+  "homeFreeBadge": "Free plan",
+  "homeActionCompletedSnackbar": "Action completed",
+  "homeActionSaveFailedSnackbar": "Action completed for this session, but could not be saved.",
+  "homeOpenSettingsSemanticLabel": "Open app settings",
+
+  "debugTitle": "Debug menu",
+  "debugBuildSection": "Build information",
+  "debugEnvironmentValue": "Environment: {environment}",
+  "@debugEnvironmentValue": {
+    "description": "Current build environment.",
+    "placeholders": {
+      "environment": {
+        "type": "String",
+        "description": "The environment identifier, such as development or production."
+      }
+    }
+  },
+  "debugVersionValue": "Version {version} ({buildNumber})",
+  "@debugVersionValue": {
+    "description": "Version displayed in the debug menu.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "The public semantic version."
+      },
+      "buildNumber": {
+        "type": "String",
+        "description": "The platform build number."
+      }
+    }
+  },
+  "debugFirebaseStatus": "Firebase",
+  "debugTestAdsStatus": "Test ads",
+  "debugIntegrationStatus": "{integration}: {status}",
+  "@debugIntegrationStatus": {
+    "description": "Named integration and its current status.",
+    "placeholders": {
+      "integration": {
+        "type": "String",
+        "description": "Localized integration name."
+      },
+      "status": {
+        "type": "String",
+        "description": "Localized integration status."
+      }
+    }
+  },
+  "debugPremiumSection": "Premium override",
+  "debugPremiumUseActual": "Use actual entitlement",
+  "debugPremiumForceOn": "Force premium on",
+  "debugPremiumForceOff": "Force premium off",
+  "debugPremiumOverrideCleared": "Premium override cleared",
+  "debugPremiumForcedOn": "Premium forced on",
+  "debugPremiumForcedOff": "Premium forced off",
+  "debugDataSection": "Local data",
+  "debugResetOnboarding": "Reset onboarding",
+  "debugResetStorage": "Reset all app data",
+  "debugResetOnboardingTitle": "Reset onboarding?",
+  "debugResetOnboardingMessage": "Onboarding will appear the next time routing refreshes.",
+  "debugResetStorageTitle": "Reset all app data?",
+  "debugResetStorageMessage": "All LaunchKit preferences on this device will be removed. This cannot be undone.",
+  "debugOnboardingResetSnackbar": "Onboarding reset",
+  "debugStorageResetSnackbar": "App data reset",
+  "debugAdsSection": "Ads",
+  "debugPreloadInterstitial": "Preload interstitial",
+  "debugShowInterstitial": "Show interstitial",
+  "debugPreloadRewarded": "Preload rewarded ad",
+  "debugShowRewarded": "Show rewarded ad",
+  "debugAdPreloadRequested": "Ad preload requested",
+  "debugAdResult": "Ad result: {result}",
+  "@debugAdResult": {
+    "description": "Result returned by a debug ad action.",
+    "placeholders": {
+      "result": {
+        "type": "String",
+        "description": "The localized ad result."
+      }
+    }
+  },
+  "debugDiagnosticsSection": "Diagnostics",
+  "debugSendAnalyticsTest": "Send analytics test",
+  "debugRecordNonfatal": "Record nonfatal error",
+  "debugTriggerCrash": "Trigger test crash",
+  "debugAnalyticsSentSnackbar": "Analytics test event sent",
+  "debugNonfatalRecordedSnackbar": "Nonfatal test error recorded",
+  "debugCrashTitle": "Trigger a test crash?",
+  "debugCrashMessage": "The app will terminate immediately. Use this only while validating crash reporting.",
+  "debugCrashConfirm": "Trigger crash",
+  "debugActionFailedSnackbar": "The debug action failed.",
+
+  "pageNotFoundTitle": "Page not found",
+  "pageNotFoundBody": "The requested page does not exist.",
+  "pageNotFoundGoHome": "Go to workbench"
+}

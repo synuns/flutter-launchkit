@@ -1,0 +1,58 @@
+# Dart/Flutter artifacts
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+**/doc/api/
+*.iml
+*.log
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Native build output
+android/.gradle/
+android/local.properties
+ios/Flutter/ephemeral/
+ios/Flutter/.last_build_id
+
+# Firebase and signing credentials (retain *.example fixtures)
+google-services.json
+GoogleService-Info.plist
+firebase_options.dart
+**/*.keystore
+**/*.jks
+**/*.p8
+**/*.p12
+**/*.pfx
+**/*.pkcs12
+**/*.pem
+**/*.key
+**/*.cer
+**/*.crt
+**/*.mobileprovision
+**/*.provisionprofile
+**/key.properties
+**/signing.properties
+**/keystore.properties
+**/*service-account*.json
+**/*service_account*.json
+**/*serviceAccount*.json
+**/*serviceaccount*.json
+**/*firebase-adminsdk*.json
+**/*credentials*.json
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+!**/*.example
+
+# Symbolication
+app.*.symbols
+app.*.map.json
