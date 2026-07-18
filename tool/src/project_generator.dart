@@ -85,6 +85,7 @@ final class ProjectGenerator {
 
       _copyTemplate(ownedStaging);
       _transformTextFiles(ownedStaging, options);
+      _configureHarnessManifest(ownedStaging, options);
       _configureEntrypoints(ownedStaging, options);
       _configureCi(ownedStaging, options);
       _configureGeneratedDocumentation(ownedStaging, options);
@@ -317,6 +318,25 @@ final class ProjectGenerator {
         expectedCount: null,
       ),
       const _SourceMarker('tool/init_app.dart', 'main(List<String> arguments)'),
+      const _SourceMarker('.fvmrc', '"flutter": "3.44.4"'),
+      const _SourceMarker('.launchkit.json', '"schemaVersion": 1'),
+      const _SourceMarker('AGENTS.md', '# LaunchKit agent guide'),
+      const _SourceMarker(
+        'dev/launchkit.dart',
+        "import 'src/dev_command_runner.dart';",
+      ),
+      const _SourceMarker(
+        'lib/main_harness.dart',
+        'LAUNCHKIT_HARNESS_SCENARIO',
+      ),
+      const _SourceMarker(
+        'test/support/launchkit_test_harness.dart',
+        'final class LaunchKitTestHarness',
+      ),
+      const _SourceMarker(
+        'integration_test/app_smoke_test.dart',
+        'IntegrationTestWidgetsFlutterBinding.ensureInitialized()',
+      ),
       const _SourceMarker(
         'README.md',
         '<!-- template-only:start -->',
@@ -338,6 +358,11 @@ final class ProjectGenerator {
         '.github/workflows/ci.yml',
         'flutter build apk --debug --flavor development '
             '-t lib/main_development.dart',
+      ),
+      const _SourceMarker(
+        '.github/workflows/ci.yml',
+        'flutter build apk --debug --flavor production '
+            '-t lib/main_production.dart',
       ),
       const _SourceMarker('pubspec.yaml', '  ffi: ^2.2.0'),
     ];
@@ -395,6 +420,7 @@ final class ProjectGenerator {
       'CONFIGURE development integrations: '
           'firebase=${options.firebase}, admob=${options.admob}, '
           'billing=${options.billing}',
+      'CONFIGURE .launchkit.json platform and integration manifest',
       if (options.android) 'KEEP android/' else 'REMOVE android/',
       if (options.ios) 'KEEP ios/' else 'REMOVE ios/',
       if (!options.android) 'REMOVE Android APK build from CI',
@@ -639,6 +665,46 @@ final class ProjectGenerator {
     );
   }
 
+  void _configureHarnessManifest(Directory staging, InitAppOptions options) {
+    const relativePath = '.launchkit.json';
+    final file = File(_join(staging.path, relativePath));
+    late final Map<String, Object?> manifest;
+    try {
+      final decoded = jsonDecode(file.readAsStringSync());
+      if (decoded is! Map<String, Object?>) {
+        throw const FormatException('root must be a JSON object');
+      }
+      manifest = decoded;
+    } on Object catch (error) {
+      throw ProjectGenerationException(
+        'Transformation failed at "$relativePath": $error',
+      );
+    }
+    if (manifest['schemaVersion'] != 1 ||
+        manifest['flutterVersion'] is! String) {
+      throw const ProjectGenerationException(
+        'Transformation failed at ".launchkit.json": unsupported or missing '
+        'schema/toolchain metadata.',
+      );
+    }
+
+    manifest['projectName'] = options.projectName;
+    manifest['platforms'] = <String>[
+      if (options.android) 'android',
+      if (options.ios) 'ios',
+    ];
+    manifest['integrations'] = <String, Object?>{
+      'firebase': options.firebase,
+      'admob': options.admob,
+      'billing': options.billing,
+      'localization': options.localization,
+    };
+    file.writeAsStringSync(
+      '${const JsonEncoder.withIndent('  ').convert(manifest)}\n',
+      flush: true,
+    );
+  }
+
   void _configureCi(Directory staging, InitAppOptions options) {
     if (options.android) {
       return;
@@ -651,21 +717,27 @@ final class ProjectGenerator {
       actionPrefix: 'actions/setup-java@',
       relativePath: '.github/workflows/ci.yml',
     );
-    const command =
-        'flutter build apk --debug --flavor development '
-        '-t lib/main_development.dart';
+    const commands = <String>{
+      'flutter build apk --debug --flavor development '
+          '-t lib/main_development.dart',
+      'flutter build apk --debug --flavor production '
+          '-t lib/main_production.dart',
+    };
     final matchingIndexes = <int>[
       for (var index = 0; index < lines.length; index += 1)
-        if (lines[index].trim() == '- run: $command') index,
+        if (commands.any((command) => lines[index].trim() == '- run: $command'))
+          index,
     ];
-    if (matchingIndexes.length != 1) {
+    if (matchingIndexes.length != commands.length) {
       throw ProjectGenerationException(
-        'Transformation failed at ".github/workflows/ci.yml": expected one '
-        'Android build command "$command", found '
+        'Transformation failed at ".github/workflows/ci.yml": expected '
+        '${commands.length} Android build commands, found '
         '${matchingIndexes.length}.',
       );
     }
-    lines.removeAt(matchingIndexes.single);
+    for (final index in matchingIndexes.reversed) {
+      lines.removeAt(index);
+    }
     workflow.writeAsStringSync('${lines.join('\n')}\n', flush: true);
   }
 

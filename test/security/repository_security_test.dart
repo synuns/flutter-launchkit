@@ -43,13 +43,19 @@ void main() {
 
   test('CI actions are pinned to immutable full commit SHAs', () {
     final workflow = File('.github/workflows/ci.yml').readAsStringSync();
-    for (final pin in <String>{
-      'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1',
-      'subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0',
-      if (Directory('android').existsSync())
-        'actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0',
+    for (final action in <String>{
+      'actions/checkout',
+      'subosito/flutter-action',
+      if (Directory('android').existsSync()) 'actions/setup-java',
     }) {
-      expect(workflow, contains(pin));
+      expect(
+        RegExp(
+          'uses:\\s+${RegExp.escape(action)}@[0-9a-f]{40}(?:\\s+#.*)?\$',
+          multiLine: true,
+        ).hasMatch(workflow),
+        isTrue,
+        reason: '$action must use a full commit SHA',
+      );
     }
     expect(
       RegExp(r'uses:\s+[^\s@]+@(?:v\d|main|master)').hasMatch(workflow),

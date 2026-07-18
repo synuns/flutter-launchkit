@@ -11,6 +11,11 @@ main_{environment}
   -> feature page -> controller -> core interface -> SDK adapter
 ```
 
+`main_harness` is a development-only sibling entrypoint. It composes the real
+router and UI with deterministic fake services selected by a named scenario;
+it never changes production bootstrap behavior. `.launchkit.json` records the
+generated app's platforms and optional integrations for repository tooling.
+
 ## Dependency rules
 
 - `app` composes configuration, bootstrap, providers, theme, locale, and routes.
@@ -83,6 +88,12 @@ features/example/
 Split presentation/application/domain/data only after multiple flows, repositories, or independently reusable domain rules appear. Add platform adapters under `core`, not inside widgets. Every controller/service gets focused unit tests; user-visible states and interactions get widget tests.
 
 Home is removable sample showing persisted state, analytics, crash isolation, premium gating, and ad policy. Onboarding, settings, legal, premium, and debug are starter infrastructure.
+
+Shared tests use `LaunchKitTestHarness` to construct one complete provider
+graph. Feature tests may override individual fake states after construction but
+should not duplicate the app-wide dependency list. The integration smoke test
+uses `LaunchKitHarnessApp` so navigation and page composition exercise the same
+scenario definitions as manual runs.
 
 ## Extension seams
 

@@ -5,8 +5,8 @@
 Use Flutter 3.44.4 / Dart 3.12.2.
 
 ```bash
-flutter pub get
-flutter gen-l10n
+dart run dev/launchkit.dart doctor
+dart run dev/launchkit.dart verify
 flutter run --flavor development -t lib/main_development.dart
 ```
 
@@ -58,12 +58,14 @@ Never commit Firebase production config, live ad unit IDs, keystores, signing pr
 ## Required gate
 
 ```bash
-flutter pub get
-flutter gen-l10n
-dart format --set-exit-if-changed .
-flutter analyze --fatal-infos --fatal-warnings
-flutter test
+dart run dev/launchkit.dart verify
 ```
+
+Use `LaunchKitTestHarness` from `test/support/launchkit_test_harness.dart` for a
+complete fake provider graph. For cross-screen changes, also run
+`dart run dev/launchkit.dart smoke --device <device-id>` against a connected
+target. Before a release candidate, run `dart run dev/launchkit.dart
+release-check` and complete every printed manual gate.
 
 When `android/` is retained and Java/Android SDK exist, build both entrypoints:
 

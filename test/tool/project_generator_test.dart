@@ -192,6 +192,40 @@ void main() {
         isFalse,
         reason: 'template-maintainer CLI tests must not be rebased into apps',
       );
+      for (final retainedHarnessPath in <String>[
+        'AGENTS.md',
+        '.fvmrc',
+        '.launchkit.json',
+        'dev/launchkit.dart',
+        'test/support/launchkit_test_harness.dart',
+        'integration_test/app_smoke_test.dart',
+        'lib/main_harness.dart',
+      ]) {
+        expect(
+          File(_join(output.path, retainedHarnessPath)).existsSync(),
+          isTrue,
+          reason: '$retainedHarnessPath is part of every generated app',
+        );
+      }
+
+      final harnessManifest =
+          jsonDecode(
+                File(_join(output.path, '.launchkit.json')).readAsStringSync(),
+              )
+              as Map<String, Object?>;
+      expect(harnessManifest['projectName'], 'sample_utility');
+      expect(harnessManifest['platforms'], <String>['android']);
+      expect(harnessManifest['integrations'], <String, Object?>{
+        'firebase': true,
+        'admob': false,
+        'billing': true,
+        'localization': false,
+      });
+      final generatedReleaseCheck = File(
+        _join(output.path, 'dev/src/release_check.dart'),
+      ).readAsStringSync();
+      expect(generatedReleaseCheck, contains("'.launch' 'kit.json'"));
+      expect(generatedReleaseCheck, isNot(contains('.sample_utility.json')));
 
       expect(
         File(_join(output.path, 'pubspec.yaml')).readAsStringSync(),
@@ -1430,6 +1464,49 @@ dev_dependencies:
     'test/tool/project_generator_test.dart',
     "const templateName = 'launchkit';\n",
   );
+  _writeText(root, '.fvmrc', '{"flutter": "3.44.4"}\n');
+  _writeText(root, '.launchkit.json', '''
+{
+  "schemaVersion": 1,
+  "projectName": "launchkit",
+  "flutterVersion": "3.44.4",
+  "platforms": ["android", "ios"],
+  "integrations": {
+    "firebase": false,
+    "admob": false,
+    "billing": false,
+    "localization": true
+  }
+}
+''');
+  _writeText(root, 'AGENTS.md', '# LaunchKit agent guide\n');
+  _writeText(
+    root,
+    'dev/launchkit.dart',
+    "import 'src/dev_command_runner.dart';\nvoid main() {}\n",
+  );
+  _writeText(
+    root,
+    'dev/src/release_check.dart',
+    "const manifestPath = '.launch' 'kit.json';\n",
+  );
+  _writeText(
+    root,
+    'test/support/launchkit_test_harness.dart',
+    "final class LaunchKitTestHarness {}\nconst packageName = 'launchkit';\n",
+  );
+  _writeText(
+    root,
+    'integration_test/app_smoke_test.dart',
+    "void smoke() { IntegrationTestWidgetsFlutterBinding.ensureInitialized(); }\n"
+        "const packageName = 'launchkit';\n",
+  );
+  _writeText(
+    root,
+    'lib/main_harness.dart',
+    "import 'package:launchkit/app/app.dart';\n"
+        "const scenario = 'LAUNCHKIT_HARNESS_SCENARIO';\n",
+  );
   _writeText(
     root,
     'template_paths.txt',
@@ -1556,6 +1633,7 @@ steps:
       cache: true
   - run: flutter pub get
   - run: flutter build apk --debug --flavor development -t lib/main_development.dart
+  - run: flutter build apk --debug --flavor production -t lib/main_production.dart
 ''');
   _writeText(root, 'android/app/build.gradle.kts', '''
 namespace = "com.example.launchkit"

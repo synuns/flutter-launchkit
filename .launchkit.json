@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "projectName": "launchkit",
+  "flutterVersion": "3.44.4",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "integrations": {
+    "firebase": false,
+    "admob": false,
+    "billing": false,
+    "localization": true
+  }
+}

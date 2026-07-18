@@ -23,9 +23,11 @@ No backend, authentication, general network layer, push notifications, Remote Co
 Check local tooling:
 
 ```bash
-flutter --version
-flutter doctor -v
+dart run dev/launchkit.dart doctor
 ```
+
+The checked-in `.fvmrc` is the source of truth for Flutter. Use FVM or an
+equivalent version manager so local and CI toolchains match it.
 
 ## First run, no Firebase
 
@@ -229,14 +231,31 @@ Split a complex feature only when it has independently testable layers or multip
 
 ## Tests and CI
 
-Local gate:
+One canonical local gate:
 
 ```bash
-flutter pub get
-flutter gen-l10n
-dart format --set-exit-if-changed .
-flutter analyze --fatal-infos --fatal-warnings
-flutter test
+dart run dev/launchkit.dart verify
+```
+
+`verify` resolves dependencies, generates localization, checks formatting,
+runs fatal analysis, and executes all tests in fail-fast order. CI invokes the
+same command rather than maintaining a second list.
+
+Reusable widget tests can build a complete fake provider graph with
+`test/support/launchkit_test_harness.dart`. Deterministic app scenarios run
+without vendor SDK credentials:
+
+```bash
+flutter run --flavor development -t lib/main_harness.dart \
+  --dart-define=LAUNCHKIT_HARNESS_SCENARIO=purchase_pending
+```
+
+Available scenarios are `first_run`, `ready`, `premium`, `purchase_pending`,
+`purchase_error`, and `ad_failure`. Run the app-level smoke path on a connected
+emulator/simulator or device:
+
+```bash
+dart run dev/launchkit.dart smoke --device <device-id>
 ```
 
 Android builds when `android/` is retained:
@@ -253,7 +272,7 @@ flutter build ios --simulator --debug --flavor development -t lib/main_developme
 flutter build ios --simulator --debug --flavor production -t lib/main_production.dart
 ```
 
-Tests use memory/fake/no-op services; Firebase, AdMob, stores, and secrets are not required. `.github/workflows/ci.yml` runs dependency resolution, localization generation, format, fatal analysis, tests, and an unsigned development APK build for pull requests and pushes to `main`; initializer removes Android-only CI steps when Android is not selected. Actions use immutable commit SHAs, and `.github/dependabot.yml` checks them weekly.
+Tests use memory/fake/no-op services; Firebase, AdMob, stores, and secrets are not required. `.github/workflows/ci.yml` runs the canonical gate and unsigned development/production APK builds for pull requests and pushes; initializer removes Android-only CI steps when Android is not selected. Actions use immutable commit SHAs, and `.github/dependabot.yml` checks them weekly.
 
 <!-- template-only:start -->
 ## Transactional initializer
@@ -292,6 +311,16 @@ If `--firebase`, `--admob`, or `--billing` is true, generated config enables rel
 <!-- template-only:end -->
 
 ## Security and release checklist
+
+Start each release pass with:
+
+```bash
+dart run dev/launchkit.dart release-check
+```
+
+This rejects known automated blockers such as template identity, default
+versioning, Android debug release signing, missing harness metadata, and enabled
+AdMob placeholders. It also prints the integration-specific manual gates below.
 
 - Never commit Firebase production config, real production ad unit IDs, keystores/signing properties, service accounts, App Store Connect keys, `.env` files, or tokens.
 - Replace debug signing before Android release; configure Apple signing separately.
